@@ -1,0 +1,115 @@
+### 1. USER: отримати всі елементи (успішно)
+GET http://localhost:8080/api/v1/items
+Authorization: Basic user password
+Accept: application/json
+
+### 2. EDITOR: отримати всі елементи (успішно)
+GET http://localhost:8080/api/v1/items
+Authorization: Basic editor password
+Accept: application/json
+
+### 3. ADMIN: отримати всі елементи (успішно)
+GET http://localhost:8080/api/v1/items
+Authorization: Basic admin password
+Accept: application/json
+
+### 4. ANONYMOUS: отримати всі елементи (помилка - 401 не авторизовано)
+GET http://localhost:8080/api/v1/items
+Accept: application/json
+
+### 5. BAD CREDS: отримати всі елементи (помилка - 401 не авторизовано)
+GET http://localhost:8080/api/v1/items
+Authorization: Basic admin wrongpassword
+Accept: application/json
+
+### 6. USER: отримати один елемент (успішно)
+GET http://localhost:8080/api/v1/items/1
+Authorization: Basic user password
+Accept: application/json
+
+### 7. USER: створити елемент (помилка - 403 заборонено)
+POST http://localhost:8080/api/v1/items
+Content-Type: application/json
+Authorization: Basic user password
+
+{
+  "name": "New Item by User",
+  "description": "This should fail"
+}
+
+### 8. EDITOR: створити елемент (успішно)
+POST http://localhost:8080/api/v1/items
+Content-Type: application/json
+Authorization: Basic editor password
+
+{
+  "name": "New Item by Editor",
+  "description": "This should succeed"
+}
+
+### 9. ADMIN: створити елемент (успішно)
+POST http://localhost:8080/api/v1/items
+Content-Type: application/json
+Authorization: Basic admin password
+
+{
+  "name": "New Item by Admin",
+  "description": "This should also succeed"
+}
+
+### 10. EDITOR: оновити елемент (успішно)
+PUT http://localhost:8080/api/v1/items
+Content-Type: application/json
+Authorization: Basic editor password
+
+{
+  "id": "2",
+  "name": "Updated by Editor",
+  "description": "d2-updated"
+}
+
+### 11. USER: оновити елемент (помилка - 403 заборонено)
+PUT http://localhost:8080/api/v1/items
+Content-Type: application/json
+Authorization: Basic user password
+
+{
+  "id": "2",
+  "name": "Updated by User",
+  "description": "This should fail"
+}
+
+### 12. USER: видалити елемент (помилка - 403 заборонено)
+DELETE http://localhost:8080/api/v1/items/3
+Authorization: Basic user password
+
+### 13. EDITOR: видалити елемент (помилка - 403 заборонено)
+DELETE http://localhost:8080/api/v1/items/3
+Authorization: Basic editor password
+
+### 14. ADMIN: видалити елемент (успішно)
+DELETE http://localhost:8080/api/v1/items/3
+Authorization: Basic admin password
+
+### 15. ANONYMOUS: доступ до публічної точки (успішно)
+GET http://localhost:8080/api/v1/items/hello/stranger
+
+### 16. USER: доступ до точки для користувача (успішно)
+GET http://localhost:8080/api/v1/items/hello/user
+Authorization: Basic user password
+
+### 17. ADMIN: доступ до точки для адміна (успішно)
+GET http://localhost:8080/api/v1/items/hello/admin
+Authorization: Basic admin password
+
+### 18. USER: доступ до точки для адміна (помилка - 403 заборонено)
+GET http://localhost:8080/api/v1/items/hello/admin
+Authorization: Basic user password
+
+### 19. ADMIN: доступ до точки для користувача (помилка - 403 заборонено, роль адміна не є роллю користувача)
+GET http://localhost:8080/api/v1/items/hello/user
+Authorization: Basic admin password
+
+### 20. USER: доступ до невідомої точки з роллю користувача (успішно)
+GET http://localhost:8080/api/v1/items/hello/unknown
+Authorization: Basic user password
